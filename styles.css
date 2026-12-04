@@ -366,8 +366,9 @@ svg {
 }
 .week-strip {
   display: grid;
-  grid-template-columns: repeat(var(--days, 8), minmax(0, 1fr));
-  min-width: calc(var(--days, 8) * 40px);
+  --day-min-width: 54px;
+  grid-template-columns: repeat(var(--days, 8), minmax(var(--day-min-width), 1fr));
+  min-width: calc(var(--days, 8) * var(--day-min-width));
   position: relative;
   padding-top: 9px;
 }

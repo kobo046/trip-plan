@@ -1,9 +1,11 @@
 "use strict";
 
 // Everything stays on this device. No accounts, analytics, or remote data services.
-const STORAGE_KEY = "tabinichi-macau-couple-2026-v1";
+const STORAGE_KEY = "tabinichi-kyushu-newyear-2026-27-v1";
 const DAY_MS = 86400000;
-const DEFAULT_DATES = dateRange("2026-11-29", "2026-11-30");
+const DEFAULT_DATES = dateRange("2026-12-29", "2027-01-06");
+const DEFAULT_DESTINATION = "福岡・別府・熊本";
+const DEFAULT_STAMP = "福岡・別府・熊本 九州新年之旅";
 const CATEGORIES = {
   sight: { name: "景點", color: "#f2ce70" },
   food: { name: "餐飲", color: "#ee9c92" },
@@ -12,8 +14,15 @@ const CATEGORIES = {
 };
 const DEFAULT_GROUPS = ["衣服", "證件", "電子", "藥品", "其他"];
 const DEFAULT_THEMES = [
-  "澳門半島美食 ＋ 舊城區打卡",
-  "氹仔掃街 ＋ 路氹歐陸風情",
+  "抵達福岡，博多輕鬆起步",
+  "大濠散步同海濱展望",
+  "轉往溫泉鄉，在別府迎新年",
+  "初日の出、初詣同地獄めぐり",
+  "上午溫泉，午後前往熊本",
+  "熊本城同加藤神社",
+  "水前寺成趣園慢慢走",
+  "返回福岡，最後一轉博多",
+  "回程",
 ];
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -71,20 +80,24 @@ function dateRange(start, end) {
 function defaultTrip() {
   return {
     title: "旅日手帳",
-    destination: "澳門",
-    eyebrow: "同你去澳門，留一晚小回憶",
-    stamp: "澳門兩日一夜情侶行程",
+    destination: DEFAULT_DESTINATION,
+    eyebrow: "福岡、別府、熊本，慢慢迎新年",
+    stamp: DEFAULT_STAMP,
     startDate: DEFAULT_DATES[0],
     endDate: DEFAULT_DATES.at(-1),
-    currency: "MOP",
-    timeZone: "Asia/Macau",
-    exchangeRate: 0.97,
+    currency: "JPY",
+    timeZone: "Asia/Tokyo",
+    exchangeRate: 0.049,
     themes: Object.fromEntries(
       DEFAULT_DATES.map((date, i) => [date, DEFAULT_THEMES[i]]),
     ),
   };
 }
 const tripDates = () => dateRange(state.trip.startDate, state.trip.endDate);
+const hasSampleRoute = (trip) =>
+  trip.destination === DEFAULT_DESTINATION &&
+  trip.startDate === DEFAULT_DATES[0] &&
+  trip.endDate === DEFAULT_DATES.at(-1);
 
 const SVG = (body, viewBox = "0 0 100 70", extra = "") =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${body}</svg>`;
@@ -120,95 +133,285 @@ function seedState() {
       start,
       end,
       cost: 0,
-      notes: `${notes} 時間軸為示範時段，可以再改；費用未填。`,
+      notes: `${notes} 時間軸係示範時段，可以再改。費用未填。`,
       costLabel: "兩人示範",
       locked: false,
     });
   add(
     1,
-    "stay",
-    "中午：到達澳門 ＋ 寄存行李",
+    "transport",
+    "抵達福岡機場，前往博多",
     "12:00",
-    "12:30",
-    "先去 YOHO金銀島酒店放低行李，輕裝出發。酒店：南灣區湖濱路12號；15:00 入住，11:00 退房，可免費寄存行李。呢份係示範行程，唔代表已訂房或已訂票。",
+    "14:00",
+    "假設由福岡機場入境，航班時間未定。抵達後去博多一帶安頓。呢份係示範行程，唔代表已訂房或已訂票。",
   );
   add(
     1,
-    "food",
-    "午餐：新鴻咖啡（皇朝區）",
-    "12:30",
-    "13:30",
-    "由酒店過去好近，必食招牌摩羅雞飯配凍奶茶／咖啡。小貼士：出發前建議先確認星期日有無營業，如果撞正休息可以調去第二朝食。",
+    "stay",
+    "福岡住宿（酒店未定，可自行修改）",
+    "14:00",
+    "15:00",
+    "12/29 同 12/30 共住福岡兩晚。示範住博多一帶，入住同寄存行李安排跟實際住宿再改。",
   );
   add(
     1,
     "sight",
-    "下午：大三巴牌坊 ＋ 戀愛巷",
-    "14:00",
-    "15:30",
-    "搭車去大三巴行下舊城區、沿途掃街買小食。順路行隔離嘅戀愛巷，粉紅粉黃葡式建築好啱情侶影合照。",
-  );
-  add(
-    1,
-    "stay",
-    "15:00 後：返酒店 Check-in 休息",
-    "16:00",
+    "櫛田神社・中洲・運河城博多",
+    "15:00",
     "17:30",
-    "返金銀島酒店拎房，喺房影下南灣湖景或者去無邊際泳池打卡、抖一抖。YOHO金銀島酒店；呢份係示範行程，唔代表已訂房。",
+    "先行博多總鎮守櫛田神社，順路經中洲去運河城博多（キャナルシティ博多）。今日仲未算初詣，神社如有新年特別安排請先查。運河城 12/29 一般會開，個別店可能提早休息。",
   );
   add(
     1,
     "food",
-    "晚餐：贏到粥（下環區）",
+    "博多拉麵或當地晚餐",
     "18:00",
     "19:30",
-    "必點卜卜蜆、手撕雞、椒鹽粟米。小貼士：星期日晚市非常爆場，記得一定要提早訂位。",
-  );
-  add(
-    1,
-    "sight",
-    "飯後散步：永利澳門",
-    "20:00",
-    "21:00",
-    "食飽返酒店前可以順路睇埋免費音樂噴泉，夜晚燈光配水舞好浪漫，之後行返酒店休息。",
-  );
-  add(
-    2,
-    "stay",
-    "上午：退房 ＋ 寄存行李",
-    "10:00",
-    "11:00",
-    "11:00 前喺酒店退房並寄存行李（如果第一日未食到摩羅雞飯，可以趁今朝去食）。YOHO金銀島酒店可免費寄存行李。",
+    "博多或運河城一帶有較多晚餐選擇。屋台睇各攤當日有冇出攤，附近其他餐飲可以做後備。",
   );
   add(
     2,
     "sight",
-    "中午：官也街 ＋ 龍環葡韻",
+    "大濠公園・福岡城跡・舞鶴公園",
+    "09:30",
     "12:00",
-    "14:00",
-    "過海去氹仔官也街掃街（豬扒包、木糠布甸、牛雜）兼買手信。行去隔離龍環葡韻影薄荷綠色葡式別墅同濕地生態區（留意室內博物館逢星期一休館，戶外園區同創薈館照常開放）。",
+    "沿大濠公園湖邊慢慢行，再去舞鶴公園免費睇福岡城戶外遺跡。大濠公園日本庭園逢星期一及 12/29–1/3 常設休園。福岡城むかし探訪館等按常設或上年安排亦會喺呢段時間休息，今日只行戶外。",
   );
   add(
     2,
     "sight",
-    "下午：威尼斯人 ＋ 倫敦人 ＋ 巴黎人",
-    "14:30",
+    "天神睇手信",
+    "13:30",
+    "15:00",
+    "天神百貨 12/30 通常仍開，可以順手睇手信。12/31 起可能提早休息，各店時間出發前再查。",
+  );
+  add(
+    2,
+    "sight",
+    "福岡塔・百道海濱",
     "16:30",
-    "轉戰路氹區，一次過影齊意式大運河、英倫大笨鐘同法式艾菲爾鐵塔。沿途可以入商場行街、嘆杯 Cafe 或者登鐵塔觀景台。",
+    "18:00",
+    "可以揀日落或晚間睇海濱景色。福岡塔官方 FAQ 指年末年始照常 9:30–22:00（最終入館 21:30，繁忙時可能提早）。一般大人 ¥1,000，現列休館日係 2027/6/28–29。",
   );
   add(
     2,
-    "sight",
-    "傍晚：永利皇宮 ＋ 回程",
-    "17:00",
+    "food",
+    "博多美食・返福岡住宿",
     "18:30",
-    "走之前推薦去永利皇宮免費搭觀光纜車睇日落／夜景噴泉。之後視乎時間返酒店攞行李，出發去口岸返歸。此時段只作傍晚安排，實際回程時間待定。",
+    "20:00",
+    "試下拉麵、明太子，凍嘅話可以食水炊き或牛腸鍋。晚餐後返福岡住宿休息。",
+  );
+  add(
+    3,
+    "sight",
+    "博多站附近補給",
+    "09:30",
+    "11:00",
+    "喺博多站附近補給或散步。除夕商場可能提早關門，上年運河城部分零售店曾營業到 19:00，今季各店時間須再查。",
+  );
+  add(
+    3,
+    "transport",
+    "JR 特急 Sonic・博多站 → 別府站",
+    "11:30",
+    "14:00",
+    "由博多搭 Sonic 去別府，最快約 2 小時 1 分。若住鐵輪，可改搭西鐵とよのくに號，天神到別府北浜約 2 小時 49 分，部分班次可喺鐵輪口落車。巴士可能塞車，除夕班次同時刻須當日再查。",
+  );
+  add(
+    3,
+    "stay",
+    "別府住宿（溫泉旅館或酒店未定，可自行修改）",
+    "15:00",
+    "16:00",
+    "示範安排 12/31 同 1/1 喺別府住兩晚。好多餐廳除夕會早收或休息，可先問住宿有冇晚餐，便利店亦可以做後備。住宿待定。",
+  );
+  add(
+    3,
+    "stay",
+    "別府住宿泡溫泉・迎新年",
+    "18:00",
+    "20:00",
+    "食完晚餐泡個溫泉，早啲休息。住宿附近如果有神社，可以按自己步調決定去唔去參拜迎新年。",
+  );
+  add(
+    4,
+    "sight",
+    "可選：別府繩索纜車・鶴見岳睇初日の出",
+    "05:00",
+    "08:00",
+    "別府ロープウェイ已公布 2027/1/1 由 05:00 運行，大分縣日出預計約 07:17。始發前 15 分鐘售票，上山先到先得，下山人多時用整理券。1/2 起恢復 09:00；強風等惡劣天氣可停駛。想瞓多陣可以跳過。",
+  );
+  add(
+    4,
+    "sight",
+    "八幡朝見神社初詣",
+    "09:00",
+    "10:00",
+    "別府溫泉總鎮守，地址係別府市朝見 2-15-19。元旦初詣人多，可以早啲去。2027 年三が日參拜同祭典時間請出發前查神社。",
+  );
+  add(
+    4,
+    "sight",
+    "別府地獄めぐり・海地獄・血の池地獄",
+    "10:30",
+    "13:00",
+    "官方 7 處地獄年中無休，8:00–17:00。可以先睇鈷藍嘅海地獄同紅色嘅血の池地獄，部分有足湯。共通觀覽券大人 ¥2,400，購買當日同翌日有效，可以分兩日慢慢行。",
+  );
+  add(
+    4,
+    "food",
+    "地獄蒸し工房鉄輪",
+    "13:15",
+    "14:45",
+    "工房 2026/11/20 已公布年末年始照常營業，10:00–19:00（最後受付 18:00）。無預約，人多時可能大幅提早截籌。例休為每月第 3 個星期三（如 12/16、1/20）。等候太耐，可以改食住宿餐或便利店。",
+  );
+  add(
+    4,
+    "stay",
+    "別府住宿・泡溫泉",
+    "18:00",
+    "20:00",
+    "返別府住宿泡溫泉，慢慢過元旦。酒店未定，按實際住宿調整。",
+  );
+  add(
+    5,
+    "sight",
+    "鐵輪或竹瓦溫泉・補看地獄",
+    "09:00",
+    "10:30",
+    "可以浸溫泉或補睇地獄。竹瓦溫泉第 3 個星期三係例休資料，別府市另有今季公告，出發前查市府月曆。ひょうたん溫泉 FAQ 列年中無休、無特別料金。上年曾停預約，今季 12/26–1/4 除家族風呂外亦暫停預約，當日再確認。",
+  );
+  add(
+    5,
+    "transport",
+    "JR 九州橫斷特急・別府 → 熊本",
+    "13:00",
+    "16:45",
+    "經阿蘇，車程約 3 小時半。JR 九州 2026 年 1 月參考表有別府 07:49 開、熊本 11:21 到嘅直達班次，1/2 實際班次須當日再查。想晏啲走，可先去大分轉車。九州橫斷巴士經由布院同阿蘇，別府站至熊本站約 5 小時 13 分，係備選風景路線，兩處都係途經。",
+  );
+  add(
+    5,
+    "stay",
+    "熊本住宿（酒店未定，可自行修改）",
+    "17:00",
+    "18:00",
+    "1/2、1/3、1/4 共住熊本三晚。入住安排可以按實際住宿同到埗時間改。",
+  );
+  add(
+    5,
+    "food",
+    "熊本站或櫻町・散步食晚餐",
+    "18:15",
+    "19:45",
+    "到埗後喺熊本站或櫻町一帶行下。1/2 仍有餐廳可能休息，可先睇商場食肆或問住宿有冇晚餐。",
+  );
+  add(
+    6,
+    "sight",
+    "加藤神社初詣",
+    "09:00",
+    "10:00",
+    "神社喺熊本城旁，參拜免費。三が日預計人多。上年元旦期間曾有車輛限制，截至 2026/11/22 尚未見 2027 年參拜同交通管制公告，出發前查神社官方。",
+  );
+  add(
+    6,
+    "sight",
+    "熊本城・天守閣",
+    "10:15",
+    "13:00",
+    "天守閣可參觀，城內部分區域仍圍封修復，宇土櫓預計修到 2032 年。常設 9:00–17:00（最終入園 16:00、天守 16:30），高中生以上 ¥800，12/29 休園。週末及假日通常可用南北門，平日多用南門。今季特別公開安排尚待確認，出發前查官網或 X，惡劣天氣亦可能臨時休園。",
+  );
+  add(
+    6,
+    "food",
+    "熊本美食・返熊本住宿",
+    "17:30",
+    "19:00",
+    "可以試熊本拉麵、辛子蓮根或馬刺し。三が日先確認食肆有冇開，商場或住宿餐可做後備。今晚住熊本。",
+  );
+  add(
+    7,
+    "sight",
+    "水前寺成趣園・出水神社",
+    "09:30",
+    "11:30",
+    "庭園全年開放，8:30–17:00（最終入場 16:30），大人 ¥500。由正門或北門入，東門、南門同漱石門目前關閉。園內休息處同展示設施常設 12/29–1/3 休息，1/4 預計恢復，當日再確認。",
+  );
+  add(
+    7,
+    "sight",
+    "櫻町・熊本市中心買手信",
+    "13:30",
+    "16:30",
+    "三が日過後較多店舖恢復營業，個別仍可能休息。慢慢行，按當日開門時間揀。",
+  );
+  add(
+    7,
+    "food",
+    "再食一餐熊本美食・返熊本住宿",
+    "17:30",
+    "19:00",
+    "補食想試嘅熊本美食，食飽返住宿休息，今晚仍住熊本。",
+  );
+  add(
+    8,
+    "transport",
+    "九州新幹線・熊本站 → 博多站",
+    "10:30",
+    "11:30",
+    "JR 九州公布最快 32 分，班次頻密，部分列車約 40–50 分。按退房同行李安排揀車，當日再查時刻。亦可改搭西鐵ひのくに號，約 2 小時 10–20 分。",
+  );
+  add(
+    8,
+    "stay",
+    "福岡住宿（酒店未定，可自行修改）",
+    "12:00",
+    "13:00",
+    "返福岡住一晚，博多或福岡機場附近都方便翌日離開。住宿安排待定，可以按實際入住時間調整。",
+  );
+  add(
+    8,
+    "sight",
+    "博多站或運河城博多補手信",
+    "14:00",
+    "16:30",
+    "可以買明太子等手信，各店時間以當日為準。柳橋連合市場上年曾到 1/5 先初賣，今季時間未確認，可按情況跳過。",
+  );
+  add(
+    8,
+    "food",
+    "最後一轉博多拉麵",
+    "17:30",
+    "19:00",
+    "喺博多食碗拉麵，或者揀其他想食嘅當地美食。食飽返住宿執行李。",
+  );
+  add(
+    9,
+    "food",
+    "住宿或博多站輕食",
+    "09:00",
+    "10:00",
+    "夠時間先喺住宿或站內食啲嘢、補買手信。以航班同去機場時間為先。",
+  );
+  add(
+    9,
+    "transport",
+    "前往福岡機場・回程",
+    "10:00",
+    "13:00",
+    "假設由福岡機場離境，航班時間未定。預留去機場、寄行李同辦理登機嘅時間，按實際航班改手帳。示範行程到此，唔代表已訂票。",
   );
   const packing = {
-    衣服: ["薄外套", "一晚替換衣物", "舒適步行鞋"],
-    證件: ["兩人出入境證件", "信用卡／少量澳門幣或港幣"],
+    衣服: [
+      "保暖外套",
+      "保暖內層及替換衣物",
+      "頸巾或手套",
+      "舒適步行鞋",
+      "溫泉用換洗衣物",
+    ],
+    證件: ["護照及所需入境證件", "信用卡及少量日圓"],
     電子: ["手機", "充電器及充電線", "流動電源"],
-    藥品: ["各自常備藥"],
+    藥品: ["常備藥", "潤唇膏及保濕用品"],
     其他: ["摺疊傘", "手信摺疊袋"],
   };
   return {
@@ -439,9 +642,7 @@ function updateManifest(trip) {
       if (
         name === template.name &&
         trip.title === template.short_name &&
-        trip.startDate === DEFAULT_DATES[0] &&
-        trip.endDate === DEFAULT_DATES.at(-1) &&
-        trip.destination === "澳門"
+        hasSampleRoute(trip)
       ) {
         $('link[rel="manifest"]').href = "./manifest.webmanifest";
         if (manifestObjectURL) URL.revokeObjectURL(manifestObjectURL);
@@ -529,13 +730,13 @@ window.addEventListener("pageshow", startCountdown);
 function renderHighlights() {
   // Derive stamps from actual activity titles, so replacement imports have no stale highlights.
   const highlights = [
-    [/新鴻咖啡/, "新鴻咖啡"],
-    [/大三巴牌坊.*戀愛巷/, "大三巴 ＋ 戀愛巷"],
-    [/贏到粥/, "贏到粥"],
-    [/飯後散步.*永利澳門/, "永利澳門"],
-    [/官也街.*龍環葡韻/, "官也街 ＋ 龍環葡韻"],
-    [/威尼斯人.*倫敦人.*巴黎人/, "路氹三館"],
-    [/永利皇宮/, "永利皇宮"],
+    [/櫛田神社/, "櫛田神社"],
+    [/大濠公園/, "大濠公園"],
+    [/福岡塔/, "福岡塔"],
+    [/八幡朝見神社/, "八幡朝見神社"],
+    [/別府地獄めぐり/, "別府地獄めぐり"],
+    [/熊本城/, "熊本城"],
+    [/水前寺成趣園/, "水前寺成趣園"],
   ].filter(([pattern]) => state.items.some((item) => pattern.test(item.title)));
   $("#trip-highlights").hidden = state.tab !== "plan" || !highlights.length;
   $("#highlight-chips").innerHTML = highlights
@@ -547,7 +748,7 @@ function render() {
   const trip = state.trip;
   document.title = `${trip.title} · ${trip.stamp}`;
   updateManifest(trip);
-  const description = `${trip.stamp}：${trip.startDate.replaceAll("-", "/")}–${trip.endDate.replaceAll("-", "/")}，${trip.destination}行程、出發倒數、旅費與攜帶用品，所有內容都可以編輯。`;
+  const description = `${trip.stamp}，${trip.startDate.replaceAll("-", "/")}–${trip.endDate.replaceAll("-", "/")}。可編輯嘅行程、出發倒數、旅費同行李清單。`;
   $('meta[name="description"]').content = description;
   $("#cost-currency").textContent = currencyLabel();
   $("#rate-currency").textContent = `${currencyLabel()}1`;
@@ -558,8 +759,10 @@ function render() {
   $("#stamp-label").textContent = trip.stamp;
   $("#stamp-dates").textContent =
     `${shortDate(trip.startDate).replace("/", ".")} — ${shortDate(trip.endDate).replace("/", ".")}`;
+  const sampleRoute = hasSampleRoute(trip);
+  $("#sample-trip-note").hidden = !sampleRoute;
   $("#trip-summary").textContent =
-    `${trip.destination} ${tripDates().length} 天行程・所有內容都可以編輯`;
+    `${sampleRoute ? "九州" : trip.destination} ${tripDates().length} 天${sampleRoute ? "示範" : ""}行程・所有內容都可以編輯`;
   for (const input of [$("#selected-date"), $("#editor-form").elements.date]) {
     input.min = trip.startDate;
     input.max = trip.endDate;
@@ -1440,14 +1643,14 @@ async function resetData() {
   if (
     await confirmAction(
       "重新翻開示範手帳？",
-      "目前全部行程、費用、行李及旅程設定都會被澳門兩日一夜情侶示範資料取代，無法復原。建議先匯出備份。",
+      `目前全部行程、費用、行李及旅程設定都會被「${DEFAULT_STAMP}」示範資料取代，無法復原。建議先匯出備份。`,
       "還原示範資料",
     )
   ) {
     clearTimeout(tapTimer);
     state = seedState();
     $("#settings-dialog").close();
-    changed("澳門兩日一夜情侶示範行程已還原");
+    changed(`「${DEFAULT_STAMP}」示範行程已還原`);
   }
 }
 $("#reset-data").addEventListener("click", resetData);
