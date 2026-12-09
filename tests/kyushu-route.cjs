@@ -9,15 +9,15 @@ const vm = require("vm");
 const root = path.join(__dirname, "..");
 const storageKey = "tabinichi-kyushu-newyear-2026-27-v1";
 const themes = [
-  "抵達福岡，入住 The Lively",
-  "櫛田神社、承天寺同博多晚餐",
+  "HK Express 抵福岡，入住 The Lively",
+  "櫛田神社同元祖めんたい重",
   "博多轉熊本，城下町迎除夕",
   "鳥栖 Premium Outlets 新年特賣",
-  "熊本彈性一日，三揀一",
+  "水前寺成趣園，或者上通下通",
   "退房去別府，住宿未訂",
-  "別府溫泉，慢慢行幾處地獄",
-  "別府收尾，執拾行李",
-  "別府返博多，再飛香港",
+  "別府うみたまご，下午泡溫泉",
+  "別府地獄，執拾行李",
+  "HK Express 由福岡返香港",
 ];
 
 function memoryStorage(initial = {}) {
@@ -66,6 +66,7 @@ globalThis.__exports = {
   shouldReplacePublishedKyushuSample,
   replacePublishedKyushuSample,
   PUBLISHED_KYUSHU_SAMPLE_CORE,
+  PREVIOUS_ROUTE_SAMPLE_CORE,
   DEFAULT_THEMES,
   DEFAULT_DESTINATION,
 };
@@ -138,12 +139,43 @@ assert.match(text, /成人 ¥280/);
 assert.match(text, /尚未公布/);
 assert.match(text, /上年 9:00–20:00 當成已確認/);
 assert.match(text, /大約 21:00/);
-assert.match(text, /唔使硬去阿蘇或者黑川/);
+assert.match(text, /唔使去阿蘇或者黑川/);
 assert.match(text, /熊本熊廣場 1\/3 重開/);
 assert.match(text, /沒有舞台表演/);
 assert.match(text, /別府酒店未訂，未有酒店名稱/);
-assert.match(text, /香港航空 13:25，只係建議，航班未訂/);
-assert.doesNotMatch(text, /杉乃井|別府灣|龜の井|日航/);
+assert.match(text, /香港快運 UO668/);
+assert.match(text, /Cheung Yik Hang/);
+assert.match(text, /11:05/);
+assert.match(text, /15:10/);
+assert.match(text, /經濟艙，不含餐/);
+assert.match(text, /中洲 5-2-18/);
+assert.match(text, /已付款、已確認/);
+assert.match(text, /元祖博多めんたい重/);
+assert.match(text, /西中洲 6-15/);
+assert.match(text, /7:00–22:30/);
+assert.match(text, /網上排隊/);
+assert.match(text, /只做外賣/);
+assert.match(text, /うみたまご/);
+assert.match(text, /高崎山自然動物園前/);
+assert.match(text, /大人 ¥3,000/);
+assert.match(text, /1\/19–1\/21/);
+assert.match(text, /香港快運 UO669/);
+assert.match(text, /16:05/);
+assert.match(text, /19:05/);
+assert.match(text, /11:00 之前離開別府/);
+assert.doesNotMatch(text, /航班未訂|香港航空|13:25/);
+assert.doesNotMatch(text, /杉乃井|龜の井|日航/);
+const hell = fresh.items.find((item) => item.title.includes("別府地獄"));
+assert.equal(hell.date, "2027-01-05");
+const jan4 = fresh.items.filter((item) => item.date === "2027-01-04");
+assert.ok(jan4.some((item) => item.title.includes("うみたまご")));
+assert.ok(!jan4.some((item) => item.title.includes("地獄")));
+const jan2 = fresh.items.filter((item) => item.date === "2027-01-02");
+assert.match(jan2.map((item) => item.notes).join("\n"), /天草/);
+assert.ok(!jan2.some((item) => /うみたまご|水族館/.test(item.title)));
+const arrival = fresh.items.find((item) => item.date === "2026-12-29" && item.category === "transport");
+assert.equal(arrival.start, "11:05");
+assert.equal(arrival.end, "15:10");
 for (const item of fresh.items) {
   assert.ok(item.title.length <= 100, item.title);
   assert.ok(item.notes.length <= 2000, item.title);
@@ -209,7 +241,7 @@ assert.equal(renamedApp.state.trip.destination, "九州慢慢行");
 assert.equal(renamedApp.state.trip.stamp, "自己嘅印章");
 assert.equal(renamedApp.state.trip.eyebrow, "自己嘅小標");
 assert.equal(renamedApp.state.trip.exchangeRate, 0.052);
-assert.equal(renamedApp.state.trip.themes["2027-01-06"], "別府返博多，再飛香港");
+assert.equal(renamedApp.state.trip.themes["2027-01-06"], "HK Express 由福岡返香港");
 assert.match(renamedApp.state.items.map((item) => item.title).join("\n"), /The Lively/);
 
 const edited = clone(oldSeed);
@@ -281,7 +313,73 @@ const manifest = fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"
 assert.equal((html.match(/福岡・別府・熊本/g) || []).length, 0);
 assert.equal((manifest.match(/福岡・別府・熊本/g) || []).length, 0);
 assert.match(html, /福岡・熊本・別府/);
-assert.match(html, /app\.js\?v=20261209-route/);
+assert.match(html, /app\.js\?v=20261209-flights/);
+assert.doesNotMatch(html, /香港航空|13:25|航班未訂/);
 assert.match(manifest, /福岡・熊本・別府/);
+
+const previousRoute = JSON.parse(
+  fs.readFileSync(
+    path.join(root, "tests/fixtures/pr-route-default-before-flights.json"),
+    "utf8",
+  ),
+);
+const previousHash = crypto
+  .createHash("sha256")
+  .update(
+    empty.stableStringify(
+      empty.sampleItineraryCore(empty.normalizeState(clone(previousRoute))),
+    ),
+  )
+  .digest("hex");
+assert.equal(empty.PREVIOUS_ROUTE_SAMPLE_CORE, previousHash);
+assert.equal(
+  empty.shouldReplacePublishedKyushuSample(empty.normalizeState(clone(previousRoute))),
+  true,
+);
+assert.notEqual(freshHash, previousHash);
+
+const previousApp = loadApp(
+  memoryStorage({ [storageKey]: JSON.stringify(previousRoute) }),
+);
+assert.equal(previousApp.sampleRouteUpgraded, true);
+assert.equal(previousApp.state.items[0].title, "香港快運 UO668・香港 → 福岡");
+assert.equal(previousApp.state.trip.themes["2027-01-04"], "別府うみたまご，下午泡溫泉");
+assert.equal(previousApp.state.trip.destination, "福岡・熊本・別府");
+assert.doesNotMatch(
+  previousApp.state.items.map((item) => item.notes).join("\n"),
+  /航班未訂|香港航空|13:25/,
+);
+
+const previousRate = clone(previousRoute);
+previousRate.trip.exchangeRate = 0.051;
+previousRate.trip.title = "手機上嘅手帳";
+previousRate.packing[1].checked = true;
+const previousRateApp = loadApp(
+  memoryStorage({ [storageKey]: JSON.stringify(previousRate) }),
+);
+assert.equal(previousRateApp.sampleRouteUpgraded, true);
+assert.equal(previousRateApp.state.trip.exchangeRate, 0.051);
+assert.equal(previousRateApp.state.trip.title, "手機上嘅手帳");
+assert.equal(previousRateApp.state.packing[1].checked, true);
+assert.equal(previousRateApp.state.items[0].title, "香港快運 UO668・香港 → 福岡");
+
+const previousEdited = clone(previousRoute);
+previousEdited.items[0].notes = "我自己改過抵達備註";
+const previousEditedApp = loadApp(
+  memoryStorage({ [storageKey]: JSON.stringify(previousEdited) }),
+);
+assert.equal(previousEditedApp.sampleRouteUpgraded, false);
+assert.equal(previousEditedApp.state.items[0].title, "抵達福岡機場，前往 The Lively 福岡");
+assert.equal(previousEditedApp.state.items[0].notes, "我自己改過抵達備註");
+assert.equal(previousEditedApp.state.trip.themes["2026-12-29"], "抵達福岡，入住 The Lively");
+
+const previousThemed = clone(previousRoute);
+previousThemed.trip.themes["2027-01-04"] = "自己改咗第四日";
+const previousThemedApp = loadApp(
+  memoryStorage({ [storageKey]: JSON.stringify(previousThemed) }),
+);
+assert.equal(previousThemedApp.sampleRouteUpgraded, false);
+assert.equal(previousThemedApp.state.trip.themes["2027-01-04"], "自己改咗第四日");
+assert.equal(previousThemedApp.state.items[0].title, "抵達福岡機場，前往 The Lively 福岡");
 
 console.log("kyushu route checks passed");

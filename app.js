@@ -25,15 +25,15 @@ const CATEGORIES = {
 };
 const DEFAULT_GROUPS = ["衣服", "證件", "電子", "藥品", "其他"];
 const DEFAULT_THEMES = [
-  "抵達福岡，入住 The Lively",
-  "櫛田神社、承天寺同博多晚餐",
+  "HK Express 抵福岡，入住 The Lively",
+  "櫛田神社同元祖めんたい重",
   "博多轉熊本，城下町迎除夕",
   "鳥栖 Premium Outlets 新年特賣",
-  "熊本彈性一日，三揀一",
+  "水前寺成趣園，或者上通下通",
   "退房去別府，住宿未訂",
-  "別府溫泉，慢慢行幾處地獄",
-  "別府收尾，執拾行李",
-  "別府返博多，再飛香港",
+  "別府うみたまご，下午泡溫泉",
+  "別府地獄，執拾行李",
+  "HK Express 由福岡返香港",
 ];
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -156,51 +156,59 @@ function seedState() {
   add(
     1,
     "transport",
-    "抵達福岡機場，前往 The Lively 福岡",
-    "13:00",
-    "14:30",
-    "航班未訂，呢段時間只係佔位。兩人由福岡機場去博多，入住 The Lively 福岡。",
-    { routeFrom: "福岡機場", routeTo: "The Lively 福岡" },
+    "香港快運 UO668・香港 → 福岡",
+    "11:05",
+    "15:10",
+    "已訂。香港快運 UO668，香港國際機場二號客運大樓 11:05 起飛，福岡機場 15:10 到。經濟艙，不含餐。乘客 Cheung Yik Hang。",
+    { routeFrom: "香港國際機場 T2", routeTo: "福岡機場" },
   );
   add(
     1,
     "stay",
-    "入住 The Lively 福岡（ザ ライブリー福岡）",
-    "14:30",
-    "15:30",
-    "Agoda 訂單 1086150610，已確認。一間房、兩位成人、非吸煙。12/29 同 12/30 住呢度，12/31 退房。入住時間同房價跟訂單，手帳未另填。",
+    "入住 THE LIVELY FUKUOKA HAKATA",
+    "15:40",
+    "16:30",
+    "入境同取行李之後先去酒店，15:10 先到，今晚唔排遠嘅景點。THE LIVELY FUKUOKA HAKATA（The Lively 福岡），中洲 5-2-18，中洲川端站 2 號出口步行大約 1 分鐘。Agoda 訂單 1086150610，已付款、已確認，酒店已經經 Agoda 回覆。一間房、兩位成人、非吸煙。入住由 15:00 起，12/29 住到 12/31。",
   );
   add(
     1,
     "sight",
-    "中洲或運河城博多",
-    "16:30",
+    "中洲河畔散步",
+    "17:00",
     "18:30",
-    "傍晚喺酒店附近行中洲，或者去運河城博多（キャナルシティ博多）。個別店可能提早休息，當日再睇。",
+    "沿住酒店附近嘅中洲河行下。今晚留喺附近，唔去遠嘅景點。",
   );
   add(
     1,
     "food",
-    "附近食晚餐",
+    "酒店附近晚餐",
     "19:00",
     "20:30",
-    "喺中洲或運河城一帶食晚餐。屋台睇當日有冇出攤，附近其他餐廳可以做後備。",
+    "喺 The Lively 附近食晚餐。屋台如果當日出攤就可以試，冇出攤就食附近餐廳。",
   );
   add(
     2,
     "sight",
-    "櫛田神社・承天寺一帶",
+    "櫛田神社・承天寺・川端通",
     "09:30",
+    "11:45",
+    "朝早行博多總鎮守櫛田神社、承天寺，再行川端通商店街。今日仲未算初詣，神社如有新年特別安排請先查。",
+  );
+  add(
+    2,
+    "food",
+    "元祖博多めんたい重",
     "12:00",
-    "行博多總鎮守櫛田神社同承天寺一帶。今日仲未算初詣，神社如有新年特別安排請先查。",
+    "13:15",
+    "西中洲 6-15，由中洲川端步行大約 5 分鐘。招牌係めんたい重。營業 7:00–22:30。唔接受電話訂位，要用網上排隊。同名博多站分店只做外賣。",
   );
   add(
     2,
     "sight",
-    "運河城博多或天神",
-    "13:30",
-    "16:30",
-    "午後運河城博多同天神可以揀一邊，或者兩邊慢慢行、睇手信。各店時間出發前再查。",
+    "運河城博多或天神（二揀一）",
+    "14:00",
+    "17:00",
+    "午後運河城博多同天神揀一邊就得，唔使兩邊都趕。各店時間出發前再查。",
   );
   add(
     2,
@@ -208,7 +216,7 @@ function seedState() {
     "博多晚餐",
     "18:00",
     "19:30",
-    "留喺博多食晚餐。拉麵、明太子、水炊き或者牛腸鍋都可以。食完返 The Lively 福岡。",
+    "留喺博多食晚餐。食完返 The Lively 福岡。",
   );
   add(
     2,
@@ -216,7 +224,7 @@ function seedState() {
     "返 The Lively 福岡",
     "20:00",
     "21:00",
-    "今晚仍然住 The Lively 福岡（ザ ライブリー福岡）。Agoda 1086150610，已確認，一間非吸煙房、兩位成人。",
+    "今晚仍然住 THE LIVELY FUKUOKA HAKATA（中洲 5-2-18）。Agoda 1086150610，已付款、已確認。",
   );
   add(
     3,
@@ -224,7 +232,7 @@ function seedState() {
     "退房 The Lively 福岡",
     "10:00",
     "11:30",
-    "12/31 退房 The Lively 福岡（Agoda 1086150610）。具體退房時間跟酒店，預留時間去博多站搭下午新幹線。",
+    "12/31 退房 THE LIVELY FUKUOKA HAKATA（Agoda 1086150610，已付款、已確認）。具體退房時間跟酒店，預留時間去博多站。",
   );
   add(
     3,
@@ -232,7 +240,7 @@ function seedState() {
     "博多站簡單午餐",
     "12:00",
     "13:30",
-    "等下午新幹線之前，喺博多站附近食啲簡單嘢。除夕部分店會早收。",
+    "等下午新幹線之前，喺博多站食啲簡單嘢。除夕部分店會早收。",
   );
   add(
     3,
@@ -317,10 +325,10 @@ function seedState() {
   add(
     5,
     "sight",
-    "三揀一：水前寺、上通下通或附近",
+    "水前寺成趣園・出水神社",
     "10:00",
-    "16:00",
-    "今日唔趕行程，三個方向揀一個就得：一，水前寺成趣園同出水神社；二，坐熊本市電去上通、下通；三，附近輕鬆行下。唔使硬去阿蘇或者黑川。開門同交通當日再查。",
+    "15:30",
+    "建議今日去水前寺成趣園同出水神社。另一個選擇係坐熊本市電去上通、下通。唔使去阿蘇或者黑川。熊本市區冇水族館，要去天草先有，太遠，今日唔排。開門同交通當日再查。",
   );
   add(
     5,
@@ -360,7 +368,7 @@ function seedState() {
     "熊本 → 別府（車票未訂）",
     "12:00",
     "15:30",
-    "由熊本去別府，車票未訂。JR 可以經阿蘇直通，或者經大分轉車，只係過路，唔使落車玩阿蘇或黑川。實際班次同車程當日再確認。呢段時間只係佔位。別府酒店都未訂。",
+    "由熊本去別府，車票未訂。班次同車程當日再查。別府酒店都未訂。唔使落車去玩阿蘇或黑川。",
     { routeFrom: "熊本", routeTo: "別府" },
   );
   add(
@@ -374,31 +382,53 @@ function seedState() {
   add(
     6,
     "food",
-    "別府晚餐",
+    "別府晚餐同休息",
     "18:00",
     "19:30",
-    "晚餐跟實際幾點到別府，同附近有咩開。酒店未訂。",
+    "傍晚喺別府食晚餐，之後休息。跟實際幾點到同附近有咩開。酒店未訂。",
+  );
+  add(
+    7,
+    "transport",
+    "巴士・別府站 → 高崎山",
+    "09:20",
+    "09:45",
+    "由別府站搭巴士大約 15 分鐘，喺高崎山自然動物園前落車，去うみたまご。班次當日再查。",
+    {
+      routeFrom: "別府站",
+      routeTo: "高崎山自然動物園前",
+      breakdown: { walk1: 0, train: 15, walk2: 0 },
+    },
   );
   add(
     7,
     "sight",
-    "別府泡溫泉",
+    "うみたまご",
     "10:00",
-    "12:00",
-    "輕鬆泡溫泉，唔使排滿。市營溫泉或者之後訂到嘅住宿溫泉，都要跟當日營業，出發前再查。而家別府酒店未訂。",
+    "13:00",
+    "うみたまご（大分海洋宮殿水族館）喺別府灣，別府同大分中間。大人 ¥3,000。9:00–17:00，最後入場 16:30。2027 年只係 1/19–1/21 休息，所以 1/4 會開。預留 2–3 個鐘。",
+  );
+  add(
+    7,
+    "transport",
+    "巴士返別府",
+    "13:20",
+    "13:45",
+    "睇完返別府。同樣喺高崎山自然動物園前搭巴士，大約 15 分鐘。班次當日再查。",
+    { routeFrom: "高崎山自然動物園前", routeTo: "別府" },
   );
   add(
     7,
     "sight",
-    "別府地獄（揀幾處）",
-    "13:00",
-    "16:00",
-    "輕鬆行幾處地獄就得，唔使一日走完。營業時間同票價出發前查官方，唔好沿用舊年時間當已確認。",
+    "返別府泡溫泉",
+    "15:00",
+    "17:30",
+    "下午返別府泡溫泉。市營溫泉或者之後訂到嘅住宿溫泉，跟當日營業再查。別府酒店仍然未訂。",
   );
   add(
     7,
     "food",
-    "別府輕鬆晚餐",
+    "別府晚餐",
     "18:00",
     "19:30",
     "食完早啲休息。別府住宿仍未訂。",
@@ -414,10 +444,10 @@ function seedState() {
   add(
     8,
     "sight",
-    "餘下景點或休息",
+    "別府地獄（揀幾處）",
     "10:00",
-    "15:00",
-    "可以補睇未去嘅地方、再泡溫泉，或者全日休息。按體力決定，唔使排滿。",
+    "13:30",
+    "今日行別府地獄，揀幾處就得，唔使走完所有。營業時間同票價出發前查官方。",
   );
   add(
     8,
@@ -425,7 +455,7 @@ function seedState() {
     "執拾行李（別府住宿未訂）",
     "16:00",
     "17:30",
-    "今晚係別府最後一晚。酒店仍未訂，未有名稱。開始執拾行李，準備聽日返香港。",
+    "今晚係別府最後一晚。酒店仍未訂，未有名稱。傍晚開始執拾行李，準備聽日返香港。",
   );
   add(
     8,
@@ -433,33 +463,42 @@ function seedState() {
     "別府晚餐",
     "18:00",
     "19:30",
-    "食一餐想食嘅，早啲休息，聽日要返香港。",
+    "食一餐想食嘅，早啲休息。聽日要趕國際航班。",
   );
   add(
     9,
     "food",
     "早餐或站內輕食",
-    "07:30",
-    "08:15",
-    "夠時間先食早餐，或者喺車站買手信。以之後訂到嘅航班為先。",
+    "07:45",
+    "08:30",
+    "夠時間先食早餐。今日係國際線出發，以去機場為先。",
   );
   add(
     9,
     "transport",
-    "特急・別府 → 博多（未訂）",
-    "08:30",
-    "11:00",
-    "由別府搭特急返博多，例如 Sonic。班次同時間未訂，要等航班定咗先配合。呢個鐘點係佔位。",
+    "特急・別府 → 博多（11:00 前出發）",
+    "09:00",
+    "11:10",
+    "建議 11:00 之前離開別府，因為係國際線出發。由別府搭特急返博多，例如 Sonic。班次未訂，當日再查。",
     { routeFrom: "別府", routeTo: "博多" },
   );
   add(
     9,
     "transport",
-    "福岡機場返香港（航班未訂）",
+    "博多 → 福岡機場",
     "12:00",
-    "15:00",
-    "由福岡機場返香港。早前提過香港航空 13:25，只係建議，航班未訂，唔好當成已買機票。呢段時間係佔位，未配合任何已訂航班。訂好先改火車同去機場時間。",
-    { routeFrom: "福岡機場", routeTo: "香港" },
+    "16:00",
+    "由博多去福岡機場，預留國際線寄艙、安檢同登機時間。接駁班次當日再查。",
+    { routeFrom: "博多", routeTo: "福岡機場" },
+  );
+  add(
+    9,
+    "transport",
+    "香港快運 UO669・福岡 → 香港",
+    "16:05",
+    "19:05",
+    "已訂。香港快運 UO669，福岡機場 16:05 起飛，香港國際機場一號客運大樓 19:05 到。",
+    { routeFrom: "福岡機場", routeTo: "香港國際機場 T1" },
   );
   const packing = {
     衣服: [
@@ -636,11 +675,28 @@ function normalizeState(s) {
     globalLock: Boolean(s.globalLock),
   };
 }
-// Dates, day titles, activities, and expenses of the sample published in 873fa43.
-// Header labels, the exchange rate, the packing list, and browsing state are excluded,
-// so those edits survive. A changed day, card, date range, or expense keeps the whole notebook.
+// Dates, day titles, activities, and expenses. Header labels, the exchange rate,
+// the packing list, and browsing state are excluded, so those edits survive.
+// A changed day title, card, date range, or expense keeps the whole notebook.
+// 873fa43 is the published Fukuoka → Beppu → Kumamoto sample. The second hash is
+// this branch's previous default, before the booked HK Express flights.
 const PUBLISHED_KYUSHU_SAMPLE_CORE =
   "bff630c1794b4cbbe9a6c4c519da5e0e33622d140d470d70b04b7aec0e25f6b6";
+const PREVIOUS_ROUTE_SAMPLE = {
+  title: "旅日手帳",
+  destination: "福岡・熊本・別府",
+  eyebrow: "福岡、熊本、別府，慢慢迎新年",
+  stamp: "福岡・熊本・別府 九州新年之旅",
+  exchangeRate: 0.049,
+  currency: "JPY",
+  timeZone: "Asia/Tokyo",
+};
+const PREVIOUS_ROUTE_SAMPLE_CORE =
+  "9694269f7e96b6d16c1e9e831057be5d4094bdf7c9a3cc499ad12b140e10f244";
+const KYUSHU_REPLACEABLE_SAMPLES = [
+  { hash: PUBLISHED_KYUSHU_SAMPLE_CORE, route: PUBLISHED_KYUSHU_ROUTE },
+  { hash: PREVIOUS_ROUTE_SAMPLE_CORE, route: PREVIOUS_ROUTE_SAMPLE },
+];
 
 function stableStringify(value) {
   if (Array.isArray(value))
@@ -764,30 +820,25 @@ function sampleItineraryCore(s) {
     })),
   };
 }
-function shouldReplacePublishedKyushuSample(s) {
-  return (
-    !!s &&
-    s.version === 2 &&
-    !!s.trip &&
-    hashText(stableStringify(sampleItineraryCore(s))) ===
-      PUBLISHED_KYUSHU_SAMPLE_CORE
-  );
+function matchingKyushuSample(s) {
+  if (!s || s.version !== 2 || !s.trip) return null;
+  const hash = hashText(stableStringify(sampleItineraryCore(s)));
+  return KYUSHU_REPLACEABLE_SAMPLES.find((sample) => sample.hash === hash) || null;
 }
-function replacePublishedKyushuSample(saved) {
+function shouldReplacePublishedKyushuSample(s) {
+  return !!matchingKyushuSample(s);
+}
+function replacePublishedKyushuSample(saved, route = PUBLISHED_KYUSHU_ROUTE) {
   const next = seedState();
   const trip = saved.trip;
-  if (trip.title !== PUBLISHED_KYUSHU_ROUTE.title) next.trip.title = trip.title;
-  if (trip.destination !== PUBLISHED_KYUSHU_ROUTE.destination)
-    next.trip.destination = trip.destination;
-  if (trip.eyebrow !== PUBLISHED_KYUSHU_ROUTE.eyebrow)
-    next.trip.eyebrow = trip.eyebrow;
-  if (trip.stamp !== PUBLISHED_KYUSHU_ROUTE.stamp) next.trip.stamp = trip.stamp;
-  if (trip.exchangeRate !== PUBLISHED_KYUSHU_ROUTE.exchangeRate)
+  if (trip.title !== route.title) next.trip.title = trip.title;
+  if (trip.destination !== route.destination) next.trip.destination = trip.destination;
+  if (trip.eyebrow !== route.eyebrow) next.trip.eyebrow = trip.eyebrow;
+  if (trip.stamp !== route.stamp) next.trip.stamp = trip.stamp;
+  if (trip.exchangeRate !== route.exchangeRate)
     next.trip.exchangeRate = trip.exchangeRate;
-  if (trip.currency !== PUBLISHED_KYUSHU_ROUTE.currency)
-    next.trip.currency = trip.currency;
-  if (trip.timeZone !== PUBLISHED_KYUSHU_ROUTE.timeZone)
-    next.trip.timeZone = trip.timeZone;
+  if (trip.currency !== route.currency) next.trip.currency = trip.currency;
+  if (trip.timeZone !== route.timeZone) next.trip.timeZone = trip.timeZone;
   next.groups = [...saved.groups];
   next.packing = saved.packing.map((item) => ({ ...item }));
   if (["plan", "expenses", "packing"].includes(saved.tab)) next.tab = saved.tab;
@@ -809,10 +860,11 @@ function loadState() {
     if (!raw) return seedState();
     const saved = JSON.parse(raw);
     const migrated = normalizeState(saved);
-    if (shouldReplacePublishedKyushuSample(migrated)) {
+    const sample = matchingKyushuSample(migrated);
+    if (sample) {
       needsMigration = true;
       sampleRouteUpgraded = true;
-      return replacePublishedKyushuSample(migrated);
+      return replacePublishedKyushuSample(migrated, sample.route);
     }
     needsMigration = saved.version === 1;
     return migrated;
@@ -968,8 +1020,10 @@ function renderHighlights() {
     [/熊本城/, "熊本城"],
     [/城彩苑/, "城彩苑"],
     [/Premium Outlets/, "鳥栖 Outlets"],
+    [/めんたい重/, "元祖めんたい重"],
     [/水前寺/, "水前寺"],
     [/熊本熊/, "熊本熊廣場"],
+    [/うみたまご/, "うみたまご"],
     [/別府地獄/, "別府地獄"],
   ].filter(([pattern]) => state.items.some((item) => pattern.test(item.title)));
   $("#trip-highlights").hidden = state.tab !== "plan" || !highlights.length;
