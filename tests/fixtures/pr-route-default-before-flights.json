@@ -1,0 +1,591 @@
+{
+  "version": 2,
+  "trip": {
+    "title": "旅日手帳",
+    "destination": "福岡・熊本・別府",
+    "eyebrow": "福岡、熊本、別府，慢慢迎新年",
+    "stamp": "福岡・熊本・別府 九州新年之旅",
+    "startDate": "2026-12-29",
+    "endDate": "2027-01-06",
+    "currency": "JPY",
+    "timeZone": "Asia/Tokyo",
+    "exchangeRate": 0.049,
+    "themes": {
+      "2026-12-29": "抵達福岡，入住 The Lively",
+      "2026-12-30": "櫛田神社、承天寺同博多晚餐",
+      "2026-12-31": "博多轉熊本，城下町迎除夕",
+      "2027-01-01": "鳥栖 Premium Outlets 新年特賣",
+      "2027-01-02": "熊本彈性一日，三揀一",
+      "2027-01-03": "退房去別府，住宿未訂",
+      "2027-01-04": "別府溫泉，慢慢行幾處地獄",
+      "2027-01-05": "別府收尾，執拾行李",
+      "2027-01-06": "別府返博多，再飛香港"
+    }
+  },
+  "groups": [
+    "衣服",
+    "證件",
+    "電子",
+    "藥品",
+    "其他"
+  ],
+  "items": [
+    {
+      "id": "sample-1",
+      "date": "2026-12-29",
+      "category": "transport",
+      "title": "抵達福岡機場，前往 The Lively 福岡",
+      "start": "13:00",
+      "end": "14:30",
+      "cost": 0,
+      "notes": "航班未訂，呢段時間只係佔位。兩人由福岡機場去博多，入住 The Lively 福岡。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false,
+      "routeFrom": "福岡機場",
+      "routeTo": "The Lively 福岡"
+    },
+    {
+      "id": "sample-2",
+      "date": "2026-12-29",
+      "category": "stay",
+      "title": "入住 The Lively 福岡（ザ ライブリー福岡）",
+      "start": "14:30",
+      "end": "15:30",
+      "cost": 0,
+      "notes": "Agoda 訂單 1086150610，已確認。一間房、兩位成人、非吸煙。12/29 同 12/30 住呢度，12/31 退房。入住時間同房價跟訂單，手帳未另填。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-3",
+      "date": "2026-12-29",
+      "category": "sight",
+      "title": "中洲或運河城博多",
+      "start": "16:30",
+      "end": "18:30",
+      "cost": 0,
+      "notes": "傍晚喺酒店附近行中洲，或者去運河城博多（キャナルシティ博多）。個別店可能提早休息，當日再睇。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-4",
+      "date": "2026-12-29",
+      "category": "food",
+      "title": "附近食晚餐",
+      "start": "19:00",
+      "end": "20:30",
+      "cost": 0,
+      "notes": "喺中洲或運河城一帶食晚餐。屋台睇當日有冇出攤，附近其他餐廳可以做後備。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-5",
+      "date": "2026-12-30",
+      "category": "sight",
+      "title": "櫛田神社・承天寺一帶",
+      "start": "09:30",
+      "end": "12:00",
+      "cost": 0,
+      "notes": "行博多總鎮守櫛田神社同承天寺一帶。今日仲未算初詣，神社如有新年特別安排請先查。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-6",
+      "date": "2026-12-30",
+      "category": "sight",
+      "title": "運河城博多或天神",
+      "start": "13:30",
+      "end": "16:30",
+      "cost": 0,
+      "notes": "午後運河城博多同天神可以揀一邊，或者兩邊慢慢行、睇手信。各店時間出發前再查。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-7",
+      "date": "2026-12-30",
+      "category": "food",
+      "title": "博多晚餐",
+      "start": "18:00",
+      "end": "19:30",
+      "cost": 0,
+      "notes": "留喺博多食晚餐。拉麵、明太子、水炊き或者牛腸鍋都可以。食完返 The Lively 福岡。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-8",
+      "date": "2026-12-30",
+      "category": "stay",
+      "title": "返 The Lively 福岡",
+      "start": "20:00",
+      "end": "21:00",
+      "cost": 0,
+      "notes": "今晚仍然住 The Lively 福岡（ザ ライブリー福岡）。Agoda 1086150610，已確認，一間非吸煙房、兩位成人。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-9",
+      "date": "2026-12-31",
+      "category": "stay",
+      "title": "退房 The Lively 福岡",
+      "start": "10:00",
+      "end": "11:30",
+      "cost": 0,
+      "notes": "12/31 退房 The Lively 福岡（Agoda 1086150610）。具體退房時間跟酒店，預留時間去博多站搭下午新幹線。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-10",
+      "date": "2026-12-31",
+      "category": "food",
+      "title": "博多站簡單午餐",
+      "start": "12:00",
+      "end": "13:30",
+      "cost": 0,
+      "notes": "等下午新幹線之前，喺博多站附近食啲簡單嘢。除夕部分店會早收。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-11",
+      "date": "2026-12-31",
+      "category": "transport",
+      "title": "九州新幹線・博多 → 熊本",
+      "start": "15:00",
+      "end": "15:45",
+      "cost": 0,
+      "notes": "計劃下午大約 15:00 由博多搭九州新幹線去熊本。車票未訂，班次同實際車程當日再查。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false,
+      "routeFrom": "博多",
+      "routeTo": "熊本"
+    },
+    {
+      "id": "sample-12",
+      "date": "2026-12-31",
+      "category": "sight",
+      "title": "熊本城同城南城下町",
+      "start": "16:15",
+      "end": "17:45",
+      "cost": 0,
+      "notes": "到埗後行熊本城，再去城南城下町。熊本城 12/31 當日開放，休園日係 12/29。下午先到，入園時間同票價出發前再查官網，惡劣天氣亦可能臨時休園。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-13",
+      "date": "2026-12-31",
+      "category": "food",
+      "title": "城南城彩苑晚餐",
+      "start": "18:00",
+      "end": "19:30",
+      "cost": 0,
+      "notes": "晚餐約喺城南城彩苑（城彩苑）。除夕部分店可能早收，去之前睇當日有冇開。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-14",
+      "date": "2026-12-31",
+      "category": "stay",
+      "title": "入住 Via Inn Prime 熊本〈雲雀の湯〉",
+      "start": "20:00",
+      "end": "21:00",
+      "cost": 0,
+      "notes": "JR西日本集團 Via Inn Prime 熊本〈Hibari no Yu／雲雀の湯〉，近 JR 熊本站。Trip.com 訂單 1359049955251428，已有訂單。2026/12/31 至 2027/01/03 住三晚、兩位成人。入住 15:00 之後，退房 10:00 之前。約 HK$1,859.91 稍後付款，另加日圓 1,200 要喺入住前付。免費取消到 2026/12/30 23:59（酒店當地時間）。如果想先放低行李，可以按到埗時間調整。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-15",
+      "date": "2027-01-01",
+      "category": "transport",
+      "title": "櫻花 746・熊本 → 新鳥栖 → 鳥栖",
+      "start": "09:00",
+      "end": "10:15",
+      "cost": 0,
+      "notes": "計劃搭 09:39 櫻花 746，由熊本去新鳥栖，再轉長崎本線本地列車，幾分鐘到鳥栖。車票未訂，出發前再對時刻。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false,
+      "routeFrom": "熊本",
+      "routeTo": "鳥栖"
+    },
+    {
+      "id": "sample-16",
+      "date": "2027-01-01",
+      "category": "transport",
+      "title": "巴士去鳥栖 Premium Outlets",
+      "start": "10:20",
+      "end": "10:40",
+      "cost": 0,
+      "notes": "由鳥栖站搭巴士大約 15 分鐘去 Outlet，成人 ¥280。回程同樣係巴士接駁。班次當日再確認。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false,
+      "routeFrom": "鳥栖站",
+      "routeTo": "鳥栖 Premium Outlets",
+      "breakdown": {
+        "walk1": 0,
+        "train": 15,
+        "walk2": 0
+      }
+    },
+    {
+      "id": "sample-17",
+      "date": "2027-01-01",
+      "category": "sight",
+      "title": "鳥栖 Premium Outlets 新年特賣",
+      "start": "11:00",
+      "end": "18:30",
+      "cost": 0,
+      "notes": "新年特賣係 1/1–1/3。2027 年確實開門時間尚未公布，唔好把上年 9:00–20:00 當成已確認。去之前查官網。午餐可以喺商場解決。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-18",
+      "date": "2027-01-01",
+      "category": "transport",
+      "title": "回程・新鳥栖 → 熊本",
+      "start": "19:30",
+      "end": "21:00",
+      "cost": 0,
+      "notes": "計劃由新鳥栖返熊本，大約 21:00 前後到。回程班次未訂，當日再確認。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false,
+      "routeFrom": "新鳥栖",
+      "routeTo": "熊本"
+    },
+    {
+      "id": "sample-19",
+      "date": "2027-01-01",
+      "category": "stay",
+      "title": "返 Via Inn Prime 熊本",
+      "start": "21:15",
+      "end": "22:00",
+      "cost": 0,
+      "notes": "夜晚返 Via Inn Prime 熊本〈雲雀の湯〉。訂單 1359049955251428，1 月 2 日都係住呢度。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-20",
+      "date": "2027-01-02",
+      "category": "sight",
+      "title": "三揀一：水前寺、上通下通或附近",
+      "start": "10:00",
+      "end": "16:00",
+      "cost": 0,
+      "notes": "今日唔趕行程，三個方向揀一個就得：一，水前寺成趣園同出水神社；二，坐熊本市電去上通、下通；三，附近輕鬆行下。唔使硬去阿蘇或者黑川。開門同交通當日再查。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-21",
+      "date": "2027-01-02",
+      "category": "food",
+      "title": "熊本晚餐",
+      "start": "18:00",
+      "end": "19:30",
+      "cost": 0,
+      "notes": "返市區食晚餐。1/2 可能仲有店休息，車站或商場可以做後備。今晚仍然住 Via Inn Prime 熊本。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-22",
+      "date": "2027-01-02",
+      "category": "stay",
+      "title": "返 Via Inn Prime 熊本",
+      "start": "20:30",
+      "end": "21:30",
+      "cost": 0,
+      "notes": "今晚仍然住 Via Inn Prime 熊本〈雲雀の湯〉，聽朝 10:00 前要退房。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-23",
+      "date": "2027-01-03",
+      "category": "stay",
+      "title": "退房 Via Inn Prime 熊本",
+      "start": "08:30",
+      "end": "10:00",
+      "cost": 0,
+      "notes": "1/3 要 10:00 之前退房。Via Inn Prime 熊本〈雲雀の湯〉，Trip.com 訂單 1359049955251428。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-24",
+      "date": "2027-01-03",
+      "category": "sight",
+      "title": "可選・熊本熊廣場",
+      "start": "10:10",
+      "end": "11:15",
+      "cost": 0,
+      "notes": "可去可唔去。熊本熊廣場 1/3 重開，當日沒有舞台表演。想直接去車站都可以跳過。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-25",
+      "date": "2027-01-03",
+      "category": "transport",
+      "title": "熊本 → 別府（車票未訂）",
+      "start": "12:00",
+      "end": "15:30",
+      "cost": 0,
+      "notes": "由熊本去別府，車票未訂。JR 可以經阿蘇直通，或者經大分轉車，只係過路，唔使落車玩阿蘇或黑川。實際班次同車程當日再確認。呢段時間只係佔位。別府酒店都未訂。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false,
+      "routeFrom": "熊本",
+      "routeTo": "別府"
+    },
+    {
+      "id": "sample-26",
+      "date": "2027-01-03",
+      "category": "stay",
+      "title": "別府住宿（尚未預訂）",
+      "start": "16:00",
+      "end": "17:00",
+      "cost": 0,
+      "notes": "別府酒店未訂，未有酒店名稱。到達同入住時間要等訂好再填。唔好當成已有房。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-27",
+      "date": "2027-01-03",
+      "category": "food",
+      "title": "別府晚餐",
+      "start": "18:00",
+      "end": "19:30",
+      "cost": 0,
+      "notes": "晚餐跟實際幾點到別府，同附近有咩開。酒店未訂。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-28",
+      "date": "2027-01-04",
+      "category": "sight",
+      "title": "別府泡溫泉",
+      "start": "10:00",
+      "end": "12:00",
+      "cost": 0,
+      "notes": "輕鬆泡溫泉，唔使排滿。市營溫泉或者之後訂到嘅住宿溫泉，都要跟當日營業，出發前再查。而家別府酒店未訂。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-29",
+      "date": "2027-01-04",
+      "category": "sight",
+      "title": "別府地獄（揀幾處）",
+      "start": "13:00",
+      "end": "16:00",
+      "cost": 0,
+      "notes": "輕鬆行幾處地獄就得，唔使一日走完。營業時間同票價出發前查官方，唔好沿用舊年時間當已確認。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-30",
+      "date": "2027-01-04",
+      "category": "food",
+      "title": "別府輕鬆晚餐",
+      "start": "18:00",
+      "end": "19:30",
+      "cost": 0,
+      "notes": "食完早啲休息。別府住宿仍未訂。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-31",
+      "date": "2027-01-04",
+      "category": "stay",
+      "title": "返別府住宿（尚未預訂）",
+      "start": "20:00",
+      "end": "21:00",
+      "cost": 0,
+      "notes": "夜晚返別府住宿。酒店未訂，名稱待補。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-32",
+      "date": "2027-01-05",
+      "category": "sight",
+      "title": "餘下景點或休息",
+      "start": "10:00",
+      "end": "15:00",
+      "cost": 0,
+      "notes": "可以補睇未去嘅地方、再泡溫泉，或者全日休息。按體力決定，唔使排滿。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-33",
+      "date": "2027-01-05",
+      "category": "stay",
+      "title": "執拾行李（別府住宿未訂）",
+      "start": "16:00",
+      "end": "17:30",
+      "cost": 0,
+      "notes": "今晚係別府最後一晚。酒店仍未訂，未有名稱。開始執拾行李，準備聽日返香港。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-34",
+      "date": "2027-01-05",
+      "category": "food",
+      "title": "別府晚餐",
+      "start": "18:00",
+      "end": "19:30",
+      "cost": 0,
+      "notes": "食一餐想食嘅，早啲休息，聽日要返香港。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-35",
+      "date": "2027-01-06",
+      "category": "food",
+      "title": "早餐或站內輕食",
+      "start": "07:30",
+      "end": "08:15",
+      "cost": 0,
+      "notes": "夠時間先食早餐，或者喺車站買手信。以之後訂到嘅航班為先。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false
+    },
+    {
+      "id": "sample-36",
+      "date": "2027-01-06",
+      "category": "transport",
+      "title": "特急・別府 → 博多（未訂）",
+      "start": "08:30",
+      "end": "11:00",
+      "cost": 0,
+      "notes": "由別府搭特急返博多，例如 Sonic。班次同時間未訂，要等航班定咗先配合。呢個鐘點係佔位。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false,
+      "routeFrom": "別府",
+      "routeTo": "博多"
+    },
+    {
+      "id": "sample-37",
+      "date": "2027-01-06",
+      "category": "transport",
+      "title": "福岡機場返香港（航班未訂）",
+      "start": "12:00",
+      "end": "15:00",
+      "cost": 0,
+      "notes": "由福岡機場返香港。早前提過香港航空 13:25，只係建議，航班未訂，唔好當成已買機票。呢段時間係佔位，未配合任何已訂航班。訂好先改火車同去機場時間。 時間可以喺手帳改。",
+      "costLabel": "兩人示範",
+      "locked": false,
+      "routeFrom": "福岡機場",
+      "routeTo": "香港"
+    }
+  ],
+  "expenses": [],
+  "packing": [
+    {
+      "id": "pack-衣服-0",
+      "group": "衣服",
+      "title": "保暖外套",
+      "checked": false
+    },
+    {
+      "id": "pack-衣服-1",
+      "group": "衣服",
+      "title": "保暖內層及替換衣物",
+      "checked": false
+    },
+    {
+      "id": "pack-衣服-2",
+      "group": "衣服",
+      "title": "頸巾或手套",
+      "checked": false
+    },
+    {
+      "id": "pack-衣服-3",
+      "group": "衣服",
+      "title": "舒適步行鞋",
+      "checked": false
+    },
+    {
+      "id": "pack-衣服-4",
+      "group": "衣服",
+      "title": "溫泉用換洗衣物",
+      "checked": false
+    },
+    {
+      "id": "pack-證件-0",
+      "group": "證件",
+      "title": "護照及所需入境證件",
+      "checked": false
+    },
+    {
+      "id": "pack-證件-1",
+      "group": "證件",
+      "title": "信用卡及少量日圓",
+      "checked": false
+    },
+    {
+      "id": "pack-電子-0",
+      "group": "電子",
+      "title": "手機",
+      "checked": false
+    },
+    {
+      "id": "pack-電子-1",
+      "group": "電子",
+      "title": "充電器及充電線",
+      "checked": false
+    },
+    {
+      "id": "pack-電子-2",
+      "group": "電子",
+      "title": "流動電源",
+      "checked": false
+    },
+    {
+      "id": "pack-藥品-0",
+      "group": "藥品",
+      "title": "常備藥",
+      "checked": false
+    },
+    {
+      "id": "pack-藥品-1",
+      "group": "藥品",
+      "title": "潤唇膏及保濕用品",
+      "checked": false
+    },
+    {
+      "id": "pack-其他-0",
+      "group": "其他",
+      "title": "摺疊傘",
+      "checked": false
+    },
+    {
+      "id": "pack-其他-1",
+      "group": "其他",
+      "title": "手信摺疊袋",
+      "checked": false
+    }
+  ],
+  "selectedDay": "2026-12-29",
+  "tab": "plan",
+  "view": "week",
+  "collapsed": false,
+  "globalLock": false
+}
